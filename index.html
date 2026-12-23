@@ -1,0 +1,408 @@
+
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Nexo Digital: menús digitales, códigos QR y páginas web para tu negocio.">
+  <title>Nexo Digital | Soluciones digitales</title>
+
+  <style>
+    :root {
+      --fondo: #101D32;
+      --turquesa: #27D7B0;
+      --blanco: #ffffff;
+      --gris: #b9c5d5;
+      --tarjeta: #192b45;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: Arial, sans-serif;
+      background: var(--fondo);
+      color: var(--blanco);
+      line-height: 1.6;
+      position: relative;
+      overflow-x: hidden;
+    }
+
+    /* Logo de fondo como marca de agua */
+    body::before {
+      content: "NEXO DIGITAL";
+      position: fixed;
+      top: 42%;
+      left: 50%;
+      transform: translate(-50%, -50%) rotate(-25deg);
+      font-size: clamp(55px, 12vw, 150px);
+      font-weight: 900;
+      letter-spacing: 8px;
+      color: rgba(39, 215, 176, 0.045);
+      white-space: nowrap;
+      pointer-events: none;
+      z-index: 0;
+    }
+
+    header, main, footer {
+      position: relative;
+      z-index: 1;
+    }
+
+    header {
+      padding: 20px 8%;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 15px;
+      border-bottom: 1px solid rgba(255,255,255,.1);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      color: var(--blanco);
+      font-size: 22px;
+      font-weight: bold;
+      letter-spacing: 1px;
+    }
+
+    .logo-icon {
+      width: 43px;
+      height: 43px;
+      border: 3px solid var(--turquesa);
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      color: var(--turquesa);
+      font-size: 25px;
+      font-weight: bold;
+    }
+
+    nav {
+      display: flex;
+      gap: 22px;
+      flex-wrap: wrap;
+    }
+
+    nav a {
+      color: var(--blanco);
+      text-decoration: none;
+      font-size: 14px;
+    }
+
+    nav a:hover { color: var(--turquesa); }
+
+    .hero {
+      text-align: center;
+      padding: 100px 20px 85px;
+    }
+
+    .hero h1 {
+      font-size: clamp(38px, 6vw, 65px);
+      line-height: 1.1;
+      margin-bottom: 20px;
+    }
+
+    .hero h1 span { color: var(--turquesa); }
+
+    .hero p {
+      color: var(--gris);
+      max-width: 650px;
+      margin: 0 auto 30px;
+      font-size: 18px;
+    }
+
+    .boton {
+      display: inline-block;
+      background: var(--turquesa);
+      color: #101D32;
+      padding: 14px 25px;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      border: none;
+      cursor: pointer;
+      font-size: 15px;
+    }
+
+    .boton:hover { opacity: .85; }
+
+    section {
+      padding: 65px 8%;
+    }
+
+    .titulo {
+      text-align: center;
+      font-size: 32px;
+      margin-bottom: 12px;
+    }
+
+    .subtitulo {
+      color: var(--gris);
+      text-align: center;
+      margin-bottom: 35px;
+    }
+
+    .servicios {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 22px;
+    }
+
+    .tarjeta {
+      background: var(--tarjeta);
+      border: 1px solid rgba(39,215,176,.18);
+      padding: 28px;
+      border-radius: 14px;
+    }
+
+    .tarjeta .icono {
+      font-size: 35px;
+      margin-bottom: 12px;
+    }
+
+    .tarjeta h3 {
+      color: var(--turquesa);
+      margin-bottom: 10px;
+    }
+
+    .tarjeta p { color: var(--gris); }
+
+    .pasos {
+      max-width: 750px;
+      margin: auto;
+      display: grid;
+      gap: 15px;
+    }
+
+    .paso {
+      background: var(--tarjeta);
+      padding: 18px 22px;
+      border-radius: 10px;
+      border-left: 4px solid var(--turquesa);
+    }
+
+    .contacto {
+      max-width: 720px;
+      margin: auto;
+      background: var(--tarjeta);
+      border-radius: 15px;
+      padding: 30px;
+    }
+
+    .campo { margin-bottom: 17px; }
+
+    label {
+      display: block;
+      margin-bottom: 7px;
+      font-weight: bold;
+    }
+
+    input, select, textarea {
+      width: 100%;
+      padding: 13px;
+      border: 1px solid #40516a;
+      border-radius: 7px;
+      background: #101D32;
+      color: white;
+      font-size: 15px;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      outline: 2px solid var(--turquesa);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 110px;
+    }
+
+    .contacto button { width: 100%; }
+
+    .nota {
+      color: var(--gris);
+      font-size: 13px;
+      margin-top: 12px;
+    }
+
+    footer {
+      text-align: center;
+      padding: 28px 15px;
+      color: var(--gris);
+      border-top: 1px solid rgba(255,255,255,.1);
+    }
+
+    footer span { color: var(--turquesa); }
+
+    @media (max-width: 600px) {
+      header { justify-content: center; }
+      nav { justify-content: center; }
+      .hero { padding-top: 65px; }
+      section { padding: 48px 6%; }
+      .contacto { padding: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">
+    <div class="logo-icon">N</div>
+    NEXO DIGITAL
+  </div>
+
+  <nav>
+    <a href="#inicio">Inicio</a>
+    <a href="#servicios">Servicios</a>
+    <a href="#nosotros">Nosotros</a>
+    <a href="#pedido">Solicitar pedido</a>
+  </nav>
+</header>
+
+<main>
+  <section class="hero" id="inicio">
+    <h1>Conectamos tu negocio<br>con el <span>futuro.</span></h1>
+    <p>
+      Creamos soluciones digitales para que tu negocio crezca,
+      destaque y llegue a más clientes.
+    </p>
+    <a class="boton" href="#servicios">Conoce nuestros servicios</a>
+  </section>
+
+  <section id="servicios">
+    <h2 class="titulo">Nuestros servicios</h2>
+    <p class="subtitulo">
+      Soluciones digitales diseñadas para ti.
+    </p>
+
+    <div class="servicios">
+      <article class="tarjeta">
+        <div class="icono">📱</div>
+        <h3>Menús digitales</h3>
+        <p>Menús para restaurantes y negocios, accesibles mediante códigos QR.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="icono">⭐</div>
+        <h3>QR para reseñas</h3>
+        <p>Facilita que tus clientes encuentren tu perfil de Google y dejen reseñas.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="icono">🎂</div>
+        <h3>Cartas digitales</h3>
+        <p>Invitaciones y cartas digitales especiales para cumpleaños y celebraciones.</p>
+      </article>
+
+      <article class="tarjeta">
+        <div class="icono">💻</div>
+        <h3>Páginas web</h3>
+        <p>Webs para presentar tus servicios, recibir solicitudes y gestionar reservas.</p>
+      </article>
+    </div>
+  </section>
+
+  <section id="nosotros">
+    <h2 class="titulo">¿Cómo trabajamos?</h2>
+    <p class="subtitulo">Hacer tu pedido es muy sencillo.</p>
+
+    <div class="pasos">
+      <div class="paso"> <strong>01.</strong> Elige el servicio que necesitas.</div>
+      <div class="paso"> <strong>02.</strong> Completa el formulario con tus datos.</div>
+      <div class="paso"> <strong>03.</strong> Recibimos tu solicitud y revisamos los detalles.</div>
+      <div class="paso"> <strong>04.</strong> Nos comunicamos contigo para continuar.</div>
+    </div>
+  </section>
+
+  <section id="pedido">
+    <h2 class="titulo">Solicita tu pedido</h2>
+    <p class="subtitulo">
+      Cuéntanos qué necesitas. ¡Estamos listos para ayudarte!
+    </p>
+
+    <div class="contacto">
+      <form action="https://formsubmit.co/angelurbina3701234@gmail.com"
+            method="POST">
+
+        <input type="hidden" name="_subject"
+               value="Nuevo pedido - Nexo Digital">
+
+        <input type="hidden" name="_template" value="table">
+
+        <input type="hidden" name="_autoresponse"
+               value="¡Gracias por contactar a Nexo Digital! Hemos recibido tu solicitud. Pronto nos comunicaremos contigo.">
+
+        <div class="campo">
+          <label for="nombre">Tu nombre *</label>
+          <input id="nombre" type="text" name="Nombre del cliente"
+                 placeholder="Escribe tu nombre" required>
+        </div>
+
+        <div class="campo">
+          <label for="pedido-nombre">¿A nombre de quién va el pedido? *</label>
+          <input id="pedido-nombre" type="text" name="Pedido a nombre de"
+                 placeholder="Persona o nombre del negocio" required>
+        </div>
+
+        <div class="campo">
+          <label for="whatsapp">Tu WhatsApp *</label>
+          <input id="whatsapp" type="tel" name="WhatsApp"
+                 placeholder="Ejemplo: 8112345678" required>
+        </div>
+
+        <div class="campo">
+          <label for="correo">Tu correo electrónico *</label>
+          <input id="correo" type="email" name="Correo del cliente"
+                 placeholder="tunombre@correo.com" required>
+        </div>
+
+        <div class="campo">
+          <label for="servicio">¿Qué servicio necesitas? *</label>
+          <select id="servicio" name="Servicio solicitado" required>
+            <option value="">Selecciona un servicio</option>
+            <option>Menú digital con código QR</option>
+            <option>QR para reseñas de Google</option>
+            <option>Carta digital de cumpleaños</option>
+            <option>Página web</option>
+            <option>Otro servicio</option>
+          </select>
+        </div>
+
+        <div class="campo">
+          <label for="detalles">Detalles adicionales</label>
+          <textarea id="detalles" name="Detalles del pedido"
+                    placeholder="Cuéntanos qué necesitas..."></textarea>
+        </div>
+
+        <button class="boton" type="submit">
+          Enviar mi solicitud
+        </button>
+
+        <p class="nota">
+          Tus datos se utilizarán para atender tu solicitud y comunicarnos contigo.
+        </p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer>
+  <div class="logo" style="justify-content:center; margin-bottom:10px;">
+    <div class="logo-icon">N</div>
+    NEXO DIGITAL
+  </div>
+  <p>Conectamos tu negocio con el futuro.</p>
+  <p>© 2026 Nexo Digital. Todos los derechos reservados.</p>
+</footer>
+
+</body>
+</html>
